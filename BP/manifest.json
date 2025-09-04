@@ -14,7 +14,7 @@
         "min_engine_version": [
             1,
             21,
-            90
+            100
         ],
         "uuid": "a733bced-b7de-40c5-dd02-c1affbb1bc33",
         "version": [
@@ -40,7 +40,7 @@
     "dependencies": [
         {
             "module_name": "@minecraft/server",
-            "version": "2.1.0-beta"
+            "version": "2.1.0"
         },
         {
             "uuid": "26c2eb09-8a1d-4ebc-d18a-f341345c40a4",
