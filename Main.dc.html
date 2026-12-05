@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Better ClearChat showcase</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&amp;family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#a6e87f}a:hover{color:#cdf5b3}
+.stone{background-color:#15161a;background-image:linear-gradient(rgba(16,17,21,.86),rgba(16,17,21,.86)),url(./assets/469e16bd4c7b40734e8a13ca9de7a352.png);background-size:auto,64px 64px;image-rendering:pixelated}
+.grass{height:64px;background-image:url(./assets/579e1e476f3e1d2b3de30fa352af55b3.png);background-size:64px 64px;image-rendering:pixelated}
+.dirt{background-color:#4a3524;background-image:linear-gradient(rgba(20,12,6,.62),rgba(20,12,6,.62)),url(./assets/0290870207ce6cba7c63578437c54ba1.png);background-size:auto,64px 64px;image-rendering:pixelated}
+.gui{border-style:solid;border-width:12px;border-image:url(./assets/0b4d038d3e3ae8da9bafe811afbff51b.png) 4 fill stretch;image-rendering:pixelated;color:#1b1b1d}
+</style>
+</helmet>
+<div class="stone" style="color: #f2f3f5; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header style="max-width: 1120px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+  <img src="./assets/2fd0530e7fbd1433233c6a501b2305a5.png" alt="Better ClearChat pack icon" style="width: 160px; height: 160px; image-rendering: auto; border: 4px solid #000">
+  <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+    <h1 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: clamp(40px, 8vw, 80px); line-height: 1.02; color: #a6e87f; text-shadow: 4px 4px 0 #000">Better ClearChat</h1>
+    <p style="margin: 0; font-size: 22px; max-width: 640px">A Minecraft Bedrock add-on that lets each player clear <strong>their own</strong> chat.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">v1.3.1</span>
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">by nperma</span>
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">MIT</span>
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">Bedrock 1.21.100+</span>
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">@minecraft/server 2.1.0 stable</span>
+      <span style="padding: 6px 12px; background: #000; border: 2px solid #5d616b">Behavior + Resource Pack</span>
+    </div>
+  </div>
+</header>
+
+<div class="grass" aria-hidden="true"></div>
+<div class="dirt" style="padding: 16px 24px; text-align: center; font-weight: 700; font-size: 14px">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</div>
+
+<main style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 64px; display: flex; flex-direction: column; gap: 72px">
+
+<section style="display: flex; flex-direction: column; gap: 20px; padding-top: 32px">
+  <h2 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 36px">Features</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px">
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">One-line function</strong><br><span style="color: #c5cad3">A single mcfunction does the clearing.</span></div>
+    </div>
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">Personal only</strong><br><span style="color: #c5cad3">No parameters, so each command acts on whoever runs it.</span></div>
+    </div>
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">Clean confirmation</strong><br><span style="color: #c5cad3">Shown on the action bar with a sound, not in chat.</span></div>
+    </div>
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">Auto clear on join</strong><br><span style="color: #c5cad3">Optional, and remembered per player.</span></div>
+    </div>
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">Anti-spam</strong><br><span style="color: #c5cad3">3 second cooldown on the clear command.</span></div>
+    </div>
+    <div style="flex: 1 1 300px; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: #07080a; border: 2px solid #5d616b; padding: 16px">
+      <img src="./assets/ee5b9652d1b65e5eab0d96d7d371b14b.png" alt="" style="width: 44px; height: 32px; image-rendering: pixelated">
+      <div><strong style="font-size: 17px">Lightweight</strong><br><span style="color: #c5cad3">No custom entity and no tick loop.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 36px"><img src="./assets/f7dafd7b59425e3604097f8e094084a1.png" alt="" style="width: 44px; height: 36px; image-rendering: pixelated">Try it</h2>
+  <p style="margin: 0; color: #c5cad3">A browser illustration of the add-on's behavior, with made-up players. It is not an in-game screenshot.</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+    <div style="flex: 999 1 480px; min-width: 0; background: #2b3a4a; border: 4px solid #000; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 340px">
+      <div aria-live="polite" style="background: rgba(0,0,0,.66); padding: 12px 14px; font-family: 'JetBrains Mono', monospace; font-size: 14px; min-height: 180px">
+        <sc-if value="{{ showOld }}" hint-placeholder-val="{{ true }}">
+          <div>&lt;Rina&gt; who took my wheat?</div>
+          <div>&lt;Kai&gt; spam spam spam</div>
+          <div>&lt;Budi&gt; tp me please</div>
+          <div>&lt;Kai&gt; spam spam spam</div>
+          <div style="color: #ffff55">Budi joined the game</div>
+          <div>&lt;Kai&gt; spam spam spam</div>
+        </sc-if>
+        <sc-if value="{{ cleared }}" hint-placeholder-val="{{ false }}">
+          <div style="color: #c5cad3; font-style: italic">Empty. Old messages were pushed out of history, and the marker lines are hidden.</div>
+        </sc-if>
+      </div>
+      <div aria-live="polite" style="min-height: 48px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+        <sc-if value="{{ showBar }}" hint-placeholder-val="{{ false }}">
+          <span style="display: inline-block; background: rgba(0,0,0,.7); padding: 8px 14px"><strong style="color: #55ff55">[ClearChat]</strong> <span style="color: {{ barColor }}">{{ barText }}</span> <strong style="color: {{ valueColor }}">{{ barValue }}</strong></span>
+        </sc-if>
+      </div>
+    </div>
+    <div class="gui" style="flex: 1 1 280px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+      <button type="button" onClick="{{ run }}" style="min-height: 52px; background: #357a22; color: #fff; border: 3px solid #101010; box-shadow: inset 0 -5px 0 #1d4d13; font: 700 15px 'JetBrains Mono', monospace; cursor: pointer">/nperma:clearchat</button>
+      <button type="button" onClick="{{ auto }}" style="min-height: 52px; background: #5a3fb0; color: #fff; border: 3px solid #101010; box-shadow: inset 0 -5px 0 #382675; font: 700 15px 'JetBrains Mono', monospace; cursor: pointer">/nperma:autoclear</button>
+      <button type="button" onClick="{{ toggleEntity }}" aria-pressed="{{ entity }}" style="min-height: 52px; padding: 6px 10px; background: #ecedef; color: #1b1b1d; border: 3px solid #101010; font: 700 15px 'DM Sans', sans-serif; cursor: pointer">{{ entityLabel }}</button>
+      <button type="button" onClick="{{ reset }}" style="min-height: 48px; background: #ecedef; color: #1b1b1d; border: 3px solid #101010; font: 700 15px 'DM Sans', sans-serif; cursor: pointer">Reset chat</button>
+      <p style="margin: 0; font-weight: 500">{{ entityNote }}</p>
+    </div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 36px">Commands</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px">
+    <article class="gui" style="flex: 1 1 300px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+      <img src="./assets/4ca8b29686530a7477c1f42f9c6ba2de.png" alt="" style="width: 64px; height: 64px; image-rendering: pixelated">
+      <h3 style="margin: 0; font: 700 17px 'JetBrains Mono', monospace; overflow-wrap: anywhere">/nperma:clearchat</h3>
+      <p style="margin: 0">Clears the chat of the player who runs it.</p>
+      <ul style="margin: 0; padding-left: 20px">
+        <li>3 second cooldown against spam</li>
+        <li>Confirmation on the action bar, so chat stays empty</li>
+        <li>Confirmation sound</li>
+        <li>No cheats, no parameters</li>
+      </ul>
+    </article>
+    <article class="gui" style="flex: 1 1 300px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+      <img src="./assets/da106cfa596ea922003de1c629ed47c5.png" alt="" style="width: 64px; height: 64px; image-rendering: pixelated">
+      <h3 style="margin: 0; font: 700 17px 'JetBrains Mono', monospace; overflow-wrap: anywhere">/nperma:autoclear</h3>
+      <p style="margin: 0">Turns auto clear on join on or off, for yourself.</p>
+      <ul style="margin: 0; padding-left: 20px">
+        <li>Choice saved per player</li>
+        <li>Clears 3 seconds after you join</li>
+        <li>No cheats, no parameters</li>
+        <li>Only affects whoever runs it</li>
+      </ul>
+    </article>
+    <article class="gui" style="flex: 1 1 300px; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px">
+      <img src="./assets/193f57fef88e8a0aeeeea6261017fda5.png" alt="" style="width: 64px; height: 64px; image-rendering: pixelated">
+      <h3 style="margin: 0; font: 700 17px 'JetBrains Mono', monospace; overflow-wrap: anywhere">/function nperma-clearchat</h3>
+      <p style="margin: 0">The raw function, for operators with cheats enabled.</p>
+      <ul style="margin: 0; padding-left: 20px">
+        <li>Targets the player nearest to where it runs</li>
+        <li>No cooldown, sound, or confirmation</li>
+        <li>Same second-entity requirement</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 36px">How it works</h2>
+  <p style="margin: 0; max-width: 760px">The command runs a function with exactly one line. No custom entity, no tick loop.</p>
+  <pre style="margin: 0; background: #07080a; border: 3px solid #c77e4f; padding: 18px; font: 14px/1.7 'JetBrains Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere">execute as @e[c=2] as @e[c=2] as @e[c=2] as @e[c=2] as @e[c=2] as @e[c=2] as @e[c=2] run tellraw @a[c=1] {"rawtext":[{"text":"clearchat-nperma"}]}</pre>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px">
+    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="7">
+      <div style="flex: 1 1 96px; background: #07080a; border: 2px solid #5d616b; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <img src="./assets/193f57fef88e8a0aeeeea6261017fda5.png" alt="" style="width: 48px; height: 48px; image-rendering: pixelated">
+        <span style="font-size: 13px; color: #c5cad3">as @e[c=2] #{{ s.n }}</span>
+        <strong style="font-family: 'Pixelify Sans', monospace; font-size: 30px; color: #a6e87f">{{ s.count }}</strong>
+      </div>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+    <button type="button" onClick="{{ toggleEntity }}" aria-pressed="{{ entity }}" style="min-height: 48px; padding: 0 18px; background: #ecedef; color: #1b1b1d; border: 3px solid #000; font: 700 15px 'DM Sans', sans-serif; cursor: pointer">{{ entityLabel }}</button>
+    <span style="flex: 1 1 280px">{{ entityNote }}</span>
+  </div>
+  <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; max-width: 860px">
+    <li><code>@e[c=2]</code> picks the two nearest entities, including you, so each step doubles the runs: 2⁷ = 128.</li>
+    <li><code>@a[c=1]</code> sends every line to the nearest player.</li>
+    <li>Chat history keeps the last 100 messages, so 128 new lines push the old ones out.</li>
+    <li>The resource pack hides every message whose text is exactly <code>clearchat-nperma</code>.</li>
+  </ol>
+  <div style="display: flex; gap: 16px; align-items: flex-start; background: #2c2305; border: 3px solid #ffdc16; padding: 18px">
+    <img src="./assets/e4a8d97eb3482b6e9249664d92bf608e.png" alt="Warning" style="width: 26px; height: 40px; image-rendering: pixelated">
+    <p style="margin: 0"><strong>A second loaded entity is required.</strong> Another mob, dropped item, or player must be loaded in the same dimension. If you are the only entity, just 1 line is sent and the chat is <strong>not</strong> cleared, although the confirmation still appears.</p>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 36px"><img src="./assets/240faa2bb6bbcb1d0b51f30c8dcfad6d.png" alt="" style="width: 42px; height: 42px; image-rendering: pixelated">Under the hood</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0; font-size: 18px">Behavior pack: main.js</h3>
+      <pre style="margin: 0; background: #07080a; border: 2px solid #5d616b; padding: 16px; font: 13px/1.7 'JetBrains Mono', monospace; overflow-x: auto">function clearChat(player) {
+  if (!player.isValid) return;
+
+  player.runCommand(`function ${CONFIG.FUNCTION}`);
+  player.onScreenDisplay.setActionBar({
+    translate: "clearchat.success"
+  });
+  if (CONFIG.SOUND_ID) player.playSound(CONFIG.SOUND_ID);
+}</pre>
+    </div>
+    <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <h3 style="margin: 0; font-size: 18px">Resource pack: chat_screen.json</h3>
+      <pre style="margin: 0; background: #07080a; border: 2px solid #5d616b; padding: 16px; font: 13px/1.7 'JetBrains Mono', monospace; overflow-x: auto">"messages_text/text": {
+  "bindings": [{
+    "binding_type": "view",
+    "source_property_name":
+      "(not (#text = 'clearchat-nperma'))",
+    "target_property_name": "#visible"
+  }]
+}</pre>
+      <p style="margin: 0; color: #c5cad3">A matching rule in hud_screen.json hides the lines on the HUD.</p>
+    </div>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px">
+    <div style="flex: 1 1 240px; background: #07080a; border: 2px solid #5d616b; padding: 16px"><code style="color: #a6e87f">system.beforeEvents.startup</code><br>Registers both custom commands.</div>
+    <div style="flex: 1 1 240px; background: #07080a; border: 2px solid #5d616b; padding: 16px"><code style="color: #a6e87f">system.run</code><br>Defers world changes out of restricted execution.</div>
+    <div style="flex: 1 1 240px; background: #07080a; border: 2px solid #5d616b; padding: 16px"><code style="color: #a6e87f">playerSpawn</code><br>Runs auto clear on the first spawn after joining.</div>
+    <div style="flex: 1 1 240px; background: #07080a; border: 2px solid #5d616b; padding: 16px"><code style="color: #a6e87f">playerLeave</code><br>Removes the player's cooldown entry.</div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 36px"><img src="./assets/da9ffb99df603b8b0e0681fdfbccb2d1.png" alt="" style="width: 75px; height: 39px; image-rendering: pixelated">10 languages</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <sc-for list="{{ languages }}" as="l" hint-placeholder-count="10">
+      <button type="button" onClick="{{ l.pick }}" aria-pressed="{{ l.pressed }}" style="min-height: 44px; padding: 0 14px; background: {{ l.bg }}; color: {{ l.fg }}; border: 3px solid #000; font: 700 14px 'DM Sans', sans-serif; cursor: pointer">{{ l.name }}</button>
+    </sc-for>
+  </div>
+  <div aria-live="polite" style="background: #07080a; border: 2px solid #5d616b; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-family: 'JetBrains Mono', 'Noto Sans JP', monospace; font-size: 14px">
+    <span style="color: #c5cad3">RP/texts/{{ current.id }}.lang</span>
+    <div><strong style="color: #55ff55">[ClearChat]</strong> <span style="color: #55ff55">{{ current.success }}</span></div>
+    <div><strong style="color: #55ff55">[ClearChat]</strong> <span style="color: #ff7777">{{ cooldownSample }}</span></div>
+    <div><strong style="color: #55ff55">[ClearChat]</strong> {{ current.onLabel }} <strong style="color: #55ff55">{{ current.onValue }}</strong></div>
+    <div><strong style="color: #55ff55">[ClearChat]</strong> {{ current.offLabel }} <strong style="color: #ff7777">{{ current.offValue }}</strong></div>
+  </div>
+  <p style="margin: 0; color: #c5cad3">Translations other than English and Indonesian should be reviewed by native speakers.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 36px"><img src="./assets/c7874e1f748f2c403c18901fea385601.png" alt="" style="width: 40px; height: 42px; image-rendering: pixelated">Install</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 20px">
+    <div class="gui" style="flex: 1 1 340px; min-width: 0; padding: 12px">
+      <h3 style="margin: 0 0 10px; font-size: 19px">Mobile, PC, and consoles that can import files</h3>
+      <ol style="margin: 0; padding-left: 22px">
+        <li>Open the .mcaddon file with Minecraft.</li>
+        <li>In world settings, activate <strong>Better ClearChat [BP]</strong> and check that <strong>[RP]</strong> is active too.</li>
+        <li>Join the world.</li>
+      </ol>
+      <p style="margin: 10px 0 0">Upgrading? Remove the older version from the world first.</p>
+    </div>
+    <div class="gui" style="flex: 1 1 340px; min-width: 0; padding: 12px">
+      <h3 style="margin: 0 0 10px; font-size: 19px">Bedrock Dedicated Server</h3>
+      <ol style="margin: 0; padding-left: 22px; overflow-wrap: anywhere">
+        <li>Copy BP to <code>behavior_packs/BetterClearChat_BP</code> and RP to <code>resource_packs/BetterClearChat_RP</code>.</li>
+        <li>Register both in the world's <code>world_behavior_packs.json</code> and <code>world_resource_packs.json</code> (see README for the entries).</li>
+        <li>Set <code>texturepack-required=true</code> in <code>server.properties</code>, then restart.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+  <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 36px"><img src="./assets/a18c5cee52a43a8cdb418c618ae5192a.png" alt="" style="width: 48px; height: 48px; image-rendering: pixelated">Configure: config.js</h2>
+  <div style="background: #07080a; border: 2px solid #5d616b; padding: 6px 18px">
+    <sc-for list="{{ options }}" as="o" hint-placeholder-count="7">
+      <div style="display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid #33363e">
+        <code style="flex: 1 1 190px; color: #a6e87f">{{ o.key }}</code>
+        <code style="flex: 1 1 190px; overflow-wrap: anywhere">{{ o.value }}</code>
+        <span style="flex: 2 1 300px">{{ o.info }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+  <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 32px">Limitations</h2>
+    <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px">
+      <li>Nothing is cleared when you are the only loaded entity, such as in an empty void or lobby world.</li>
+      <li>Only the history shown on the client is cleared. Server logs stay.</li>
+      <li>If two players stand at exactly the same position, <code>@a[c=1]</code> may pick the other one.</li>
+      <li>Command descriptions in autocomplete are English only.</li>
+      <li>Hiding relies on JSON UI. Mojang is moving to Ore UI, so future versions may need changes.</li>
+    </ul>
+  </div>
+  <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 32px">Troubleshooting</h2>
+    <div style="background: #07080a; border: 2px solid #5d616b; padding: 14px"><strong>Command doesn't appear</strong><br>Check the game version and that the BP is active, then the Content Log.</div>
+    <div style="background: #07080a; border: 2px solid #5d616b; padding: 14px"><strong>Old messages remain</strong><br>Make sure another entity is loaded, then check the Content Log.</div>
+    <div style="background: #07080a; border: 2px solid #5d616b; padding: 14px"><strong>Many clearchat-nperma lines</strong><br>The RP isn't loaded or another UI pack overrides it. Move it to the top.</div>
+    <div style="background: #07080a; border: 2px solid #5d616b; padding: 14px"><strong>Raw keys like clearchat.success</strong><br>The RP isn't active or is an older version.</div>
+  </div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+  <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 32px"><img src="./assets/b7e8bf4a9fdd9733ee71e7f30515fe3e.png" alt="" style="width: 48px; height: 48px; image-rendering: pixelated">Files</h2>
+    <pre style="margin: 0; background: #07080a; border: 2px solid #5d616b; padding: 16px; font: 13px/1.6 'JetBrains Mono', monospace; overflow-x: auto">BP/
+├── manifest.json
+├── pack_icon.png
+├── functions/
+│   └── nperma-clearchat.mcfunction
+├── scripts/
+│   ├── main.js
+│   └── config.js
+└── texts/
+RP/
+├── manifest.json
+├── pack_icon.png
+├── texts/
+└── ui/
+    ├── chat_screen.json
+    └── hud_screen.json</pre>
+  </div>
+  <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+    <h2 style="margin: 0; display: flex; gap: 14px; align-items: center; font-family: 'Pixelify Sans', monospace; font-size: 32px"><img src="./assets/57936a004f217d8f6907f01015e053ab.png" alt="" style="width: 48px; height: 48px; image-rendering: pixelated">Changelog</h2>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div><strong style="color: #a6e87f">1.3.1</strong> Removed the helper entity; the function is a single execute line again.</div>
+      <div><strong style="color: #a6e87f">1.3.0</strong> Renamed to Better ClearChat. One function file, auto clear on join, action bar confirmation, no command parameters, added the missing data module. Used a helper entity.</div>
+      <div><strong style="color: #a6e87f">1.2.0</strong> Scripts merged into main.js and config.js; clearing moved to function files.</div>
+      <div><strong style="color: #a6e87f">1.1.1</strong> English comments; removed Object.freeze and unneeded wrappers.</div>
+      <div><strong style="color: #a6e87f">1.1.0</strong> Localization, cooldown, and command target.</div>
+      <div><strong style="color: #a6e87f">1.0.0</strong> Initial release.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="grass" aria-hidden="true"></div>
+<footer class="dirt" style="padding: 32px 24px 48px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center">
+  <strong>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</strong>
+  <span style="max-width: 760px; font-size: 14px">Block, item, and UI textures © Mojang AB, from <a href="https://github.com/Mojang/bedrock-samples">Mojang/bedrock-samples</a> v1.26.60.5, subject to the Minecraft EULA. They are not covered by this add-on's MIT license. The pack icon is original artwork.</span>
+  <span style="font-size: 14px">Better ClearChat by <a href="https://github.com/nperma">nperma</a></span>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":6150}}'>
+class Component extends DCLogic {
+  state = { entity: true, cleared: false, bar: null, secs: 0, autoOn: false, last: 0, lang: 'en_US' };
+
+  renderVals() {
+    const s = this.state;
+    const LANGS = [{"id": "en_US", "name": "English", "success": "Chat cleared.", "cooldown": "Please wait %1 second(s) before trying again.", "onLabel": "Auto clear on join: ", "onValue": "ON", "offLabel": "Auto clear on join: ", "offValue": "OFF"}, {"id": "id_ID", "name": "Bahasa Indonesia", "success": "Chat berhasil dibersihkan.", "cooldown": "Tunggu %1 detik sebelum mencoba lagi.", "onLabel": "Auto clear saat masuk: ", "onValue": "AKTIF", "offLabel": "Auto clear saat masuk: ", "offValue": "NONAKTIF"}, {"id": "es_ES", "name": "Español (España)", "success": "Chat limpiado.", "cooldown": "Espera %1 s antes de volver a intentarlo.", "onLabel": "Limpieza automática al entrar: ", "onValue": "ACTIVADA", "offLabel": "Limpieza automática al entrar: ", "offValue": "DESACTIVADA"}, {"id": "es_MX", "name": "Español (México)", "success": "Chat limpiado.", "cooldown": "Espera %1 s antes de volver a intentarlo.", "onLabel": "Limpieza automática al entrar: ", "onValue": "ACTIVADA", "offLabel": "Limpieza automática al entrar: ", "offValue": "DESACTIVADA"}, {"id": "pt_BR", "name": "Português (Brasil)", "success": "Chat limpo.", "cooldown": "Aguarde %1 s antes de tentar novamente.", "onLabel": "Limpeza automática ao entrar: ", "onValue": "ATIVADA", "offLabel": "Limpeza automática ao entrar: ", "offValue": "DESATIVADA"}, {"id": "fr_FR", "name": "Français", "success": "Chat effacé.", "cooldown": "Patientez %1 s avant de réessayer.", "onLabel": "Effacement auto à la connexion : ", "onValue": "ACTIVÉ", "offLabel": "Effacement auto à la connexion : ", "offValue": "DÉSACTIVÉ"}, {"id": "de_DE", "name": "Deutsch", "success": "Chat geleert.", "cooldown": "Bitte warte %1 s, bevor du es erneut versuchst.", "onLabel": "Automatisches Leeren beim Beitritt: ", "onValue": "AN", "offLabel": "Automatisches Leeren beim Beitritt: ", "offValue": "AUS"}, {"id": "ru_RU", "name": "Русский", "success": "Чат очищен.", "cooldown": "Подождите %1 с и попробуйте снова.", "onLabel": "Автоочистка при входе: ", "onValue": "ВКЛ", "offLabel": "Автоочистка при входе: ", "offValue": "ВЫКЛ"}, {"id": "ja_JP", "name": "日本語", "success": "チャットを消去しました。", "cooldown": "%1 秒待ってからもう一度お試しください。", "onLabel": "参加時の自動消去: ", "onValue": "オン", "offLabel": "参加時の自動消去: ", "offValue": "オフ"}, {"id": "zh_CN", "name": "简体中文", "success": "聊天已清空。", "cooldown": "请等待 %1 秒后再试。", "onLabel": "进入时自动清空：", "onValue": "开", "offLabel": "进入时自动清空：", "offValue": "关"}];
+    const cur = LANGS.find((l) => l.id === s.lang);
+    const bars = {
+      success: [cur.success, '', '#55ff55', '#ffffff'],
+      cooldown: [cur.cooldown.replace('%1', s.secs), '', '#ff7777', '#ffffff'],
+      auto: [s.autoOn ? cur.onLabel : cur.offLabel, s.autoOn ? cur.onValue : cur.offValue, '#ffffff', s.autoOn ? '#55ff55' : '#ff7777']
+    };
+    const bar = bars[s.bar] || ['', '', '#ffffff', '#ffffff'];
+    return {
+      entity: s.entity,
+      cleared: s.cleared,
+      showOld: !s.cleared,
+      showBar: s.bar !== null,
+      barText: bar[0],
+      barValue: bar[1],
+      barColor: bar[2],
+      valueColor: bar[3],
+      entityLabel: s.entity ? 'Another entity: loaded' : 'Another entity: none',
+      entityNote: s.entity
+        ? 'With a second entity loaded, the line runs 128 times.'
+        : 'Alone, only 1 line is sent. Old messages stay, but the confirmation still appears.',
+      run: () => {
+        const left = 3000 - (Date.now() - this.state.last);
+        if (left > 0) {
+          this.setState({ bar: 'cooldown', secs: Math.ceil(left / 1000) });
+          return;
+        }
+        this.setState({ bar: 'success', last: Date.now(), cleared: this.state.cleared || this.state.entity });
+      },
+      auto: () => this.setState({ bar: 'auto', autoOn: !this.state.autoOn }),
+      toggleEntity: () => this.setState({ entity: !this.state.entity }),
+      reset: () => this.setState({ cleared: false, bar: null, last: 0 }),
+      steps: [1, 2, 3, 4, 5, 6, 7].map((n) => ({ n, count: s.entity ? 2 ** n : 1 })),
+      languages: LANGS.map((l) => ({
+        name: l.name,
+        pressed: l.id === s.lang,
+        bg: l.id === s.lang ? '#a6e87f' : '#ecedef',
+        fg: '#14160f',
+        pick: () => this.setState({ lang: l.id })
+      })),
+      current: cur,
+      cooldownSample: cur.cooldown.replace('%1', '3'),
+      options: [
+        { key: 'CLEAR_COMMAND', value: 'nperma:clearchat', info: 'Clear command name' },
+        { key: 'AUTO_COMMAND', value: 'nperma:autoclear', info: 'Auto clear command name' },
+        { key: 'FUNCTION', value: 'nperma-clearchat', info: 'Function to run' },
+        { key: 'AUTO_PROPERTY', value: 'nperma:autoclear', info: "Dynamic property for each player's choice" },
+        { key: 'COOLDOWN_TICKS', value: '60', info: 'Command cooldown (20 ticks = 1 second)' },
+        { key: 'JOIN_DELAY_TICKS', value: '60', info: 'Delay before auto clear after joining' },
+        { key: 'SOUND_ID', value: 'random.orb', info: 'Confirmation sound, "" to disable' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
