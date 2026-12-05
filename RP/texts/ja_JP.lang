@@ -1,0 +1,7 @@
+pack.name=Better ClearChat [RP]
+pack.description=Better ClearChat のチャット UI と翻訳
+
+clearchat.success=§a§l[ClearChat]§r §aチャットを消去しました。
+clearchat.cooldown=§a§l[ClearChat]§r §c%1 秒待ってからもう一度お試しください。
+clearchat.auto.on=§a§l[ClearChat]§r §f参加時の自動消去: §aオン
+clearchat.auto.off=§a§l[ClearChat]§r §f参加時の自動消去: §cオフ

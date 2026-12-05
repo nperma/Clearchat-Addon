@@ -1,0 +1,7 @@
+pack.name=Better ClearChat [RP]
+pack.description=Interfaz de chat y traducciones de Better ClearChat
+
+clearchat.success=§a§l[ClearChat]§r §aChat limpiado.
+clearchat.cooldown=§a§l[ClearChat]§r §cEspera %1 s antes de volver a intentarlo.
+clearchat.auto.on=§a§l[ClearChat]§r §fLimpieza automática al entrar: §aACTIVADA
+clearchat.auto.off=§a§l[ClearChat]§r §fLimpieza automática al entrar: §cDESACTIVADA

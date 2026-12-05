@@ -1,0 +1,7 @@
+pack.name=Better ClearChat [RP]
+pack.description=UI chat dan terjemahan untuk Better ClearChat
+
+clearchat.success=§a§l[ClearChat]§r §aChat berhasil dibersihkan.
+clearchat.cooldown=§a§l[ClearChat]§r §cTunggu %1 detik sebelum mencoba lagi.
+clearchat.auto.on=§a§l[ClearChat]§r §fAuto clear saat masuk: §aAKTIF
+clearchat.auto.off=§a§l[ClearChat]§r §fAuto clear saat masuk: §cNONAKTIF
